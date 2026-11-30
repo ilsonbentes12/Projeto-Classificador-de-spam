@@ -1,6 +1,6 @@
 services:
   api:
-    image: projetomlops-api:V1
+    image: ${API_IMAGE:-projetomlops-api:V1}
     build:
       context: .
       dockerfile: Dockerfile.api
@@ -13,7 +13,7 @@ services:
     restart: unless-stopped
 
   page:
-    image: projetomlops-page:V1
+    image: ${PAGE_IMAGE:-projetomlops-page:V1}
     build:
       context: .
       dockerfile: Dockerfile.page

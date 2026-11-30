@@ -227,6 +227,22 @@ docker compose down
 docker compose down --volumes
 ```
 
+## Pipeline CI/CD
+
+O workflow `.github/workflows/ci-cd.yml` executa automaticamente em pull requests e
+em pushes para `main`. Cada etapa só começa se a anterior passar:
+
+1. **Build:** instala as dependências Python e verifica a sintaxe.
+2. **Testes:** executa o lint com Ruff e a suíte `pytest`.
+3. **Empacotamento:** em pushes para `main`, constrói as imagens da API e da interface
+   e publica ambas no GitHub Container Registry (GHCR), com tags `latest` e o SHA do commit.
+4. **Deploy (teste):** baixa as imagens publicadas, inicia os serviços com Docker Compose
+   no runner do GitHub Actions e verifica os endpoints de saúde e classificação. O ambiente
+   é encerrado ao fim da execução; não é uma implantação persistente em produção.
+
+O workflow usa `GITHUB_TOKEN` para publicar e baixar imagens. Para distribuir as imagens
+fora do workflow, configure a visibilidade dos pacotes GHCR conforme necessário.
+
 ## Usar a interface
 
 1. Abra http://127.0.0.1:8501.
