@@ -245,18 +245,41 @@ fora do workflow, configure a visibilidade dos pacotes GHCR conforme necessário
 
 ## Deploy no Render
 
-O arquivo `render.yaml` publica a API como serviço privado e a interface Streamlit como
-serviço web público. O `API_KEY` é gerado pelo Render e compartilhado entre os serviços;
-o valor não deve ser incluído no repositório.
+O projeto possui serviços publicados separadamente no Render:
 
-No Render, crie um Blueprint a partir deste repositório na branch `main`, selecione
-`render.yaml` e revise o plano antes de aprová-lo.
+- **API FastAPI:** https://projeto-classificador-de-spam.onrender.com
+- **Interface Streamlit:** https://projeto-classificador-de-spam-page.onrender.com
+- **Documentação Swagger:** https://projeto-classificador-de-spam.onrender.com/docs
+
+Serviços concluídos:
+
+1. A API foi publicada como serviço web Python na região Oregon.
+2. A interface foi publicada como serviço web Docker com `Dockerfile.page`.
+3. A interface foi configurada com `API_URL` apontando para a URL pública da API.
+4. O endpoint `/health` foi verificado e respondeu com `status: ok`.
+5. A documentação Swagger foi carregada com sucesso.
+6. O endpoint `/predict` foi testado e retornou uma classificação válida.
+7. A interface carregou corretamente e realizou uma classificação de exemplo no navegador.
+
+O arquivo `render.yaml` preserva a configuração declarativa para publicar a API e a
+interface em conjunto por meio de um Blueprint. O arquivo não deve conter valores reais
+de credenciais; a variável `API_KEY` pode ser gerada ou configurada com segurança pelo
+Render.
+
+Para repetir o deploy pelo Dashboard:
+
+1. Abra **New > Blueprint** no Render.
+2. Conecte o repositório `ilsonbentes12/Projeto-Classificador-de-spam`.
+3. Selecione a branch `main` e o arquivo `render.yaml`.
+4. Selecione **Create new resources**.
+5. Revise o plano de infraestrutura e aprove a criação.
+6. Aguarde os deploys terminarem.
+7. Verifique `/health`, `/_stcore/health` e uma classificação real.
 
 ## Usar a interface
 
-1. Abra http://127.0.0.1:8501.
-2. No campo **Chave de API**, informe `chave-ficticia-123` ou o valor configurado em
-   `API_KEY`.
+1. Abra a interface pública ou http://127.0.0.1:8501 localmente.
+2. Em ambiente local, informe `chave-ficticia-123` ou o valor configurado em `API_KEY`.
 3. Digite uma mensagem ou selecione um dos exemplos.
 4. Clique em **Classificar**.
 5. Consulte o rótulo, a probabilidade, a versão do modelo e a latência.
