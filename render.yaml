@@ -5,7 +5,6 @@ services:
     dockerfilePath: ./Dockerfile.api
     dockerContext: .
     plan: free
-    healthCheckPath: /health
     envVars:
       - key: APP_ENV
         value: production
