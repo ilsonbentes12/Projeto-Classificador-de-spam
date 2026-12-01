@@ -1,0 +1,31 @@
+services:
+  - type: pserv
+    runtime: docker
+    name: spam-api
+    dockerfilePath: ./Dockerfile.api
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: MODEL_VERSION
+        value: v1
+      - key: API_KEY
+        generateValue: true
+
+  - type: web
+    runtime: docker
+    name: spam-page
+    dockerfilePath: ./Dockerfile.page
+    dockerContext: .
+    plan: free
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: API_URL
+        value: http://spam-api:8000
+      - key: API_KEY
+        fromService:
+          type: pserv
+          name: spam-api
+          envVarKey: API_KEY

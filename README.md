@@ -243,6 +243,15 @@ em pushes para `main`. Cada etapa só começa se a anterior passar:
 O workflow usa `GITHUB_TOKEN` para publicar e baixar imagens. Para distribuir as imagens
 fora do workflow, configure a visibilidade dos pacotes GHCR conforme necessário.
 
+## Deploy no Render
+
+O arquivo `render.yaml` publica a API como serviço privado e a interface Streamlit como
+serviço web público. O `API_KEY` é gerado pelo Render e compartilhado entre os serviços;
+o valor não deve ser incluído no repositório.
+
+No Render, crie um Blueprint a partir deste repositório na branch `main`, selecione
+`render.yaml` e revise o plano antes de aprová-lo.
+
 ## Usar a interface
 
 1. Abra http://127.0.0.1:8501.

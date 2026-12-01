@@ -8,6 +8,7 @@ import streamlit as st
 
 
 API_URL = os.getenv("API_URL", "http://localhost:8000").rstrip("/")
+API_KEY = os.getenv("API_KEY", "")
 SPAM_EXAMPLE = "Parabéns! Você ganhou um prêmio, clique no link para resgatar agora"
 COMMON_EXAMPLE = "A reunião de amanhã foi adiada para quinta"
 
@@ -296,6 +297,7 @@ with st.container(border=True):
     api_key = st.text_input(
         "Chave de API",
         type="password",
+        value=API_KEY,
         placeholder="chave-ficticia-123",
         help="Use o mesmo valor de API_KEY definido no arquivo .env.",
     ).strip()
